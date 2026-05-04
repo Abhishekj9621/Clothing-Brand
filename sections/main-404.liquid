@@ -1,0 +1,12 @@
+<section class="main-404">
+  <div class="container container--narrow text-center">
+    <h1 class="h-display">404</h1>
+    <p class="main-404__title">{{ 'general.404.title' | t | default: 'This page is having a quiet moment' }}</p>
+    <p class="main-404__text">{{ 'general.404.subtitle' | t | default: "The page you're looking for doesn't exist or has been moved." }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary">{{ 'general.404.cta' | t | default: 'Back to home' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

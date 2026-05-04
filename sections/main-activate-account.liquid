@@ -1,0 +1,19 @@
+<section class="customer customer--activate">
+  <div class="container container--xnarrow">
+    <header class="customer__header reveal">
+      <h1 class="customer__title h-display">{{ 'customer.activate.title' | t | default: 'Activate your account' }}</h1>
+      <p>Create a password to activate your account.</p>
+    </header>
+    {%- form 'activate_customer_password' -%}
+      {{ form.errors | default_errors }}
+      <label>Password <input type="password" name="customer[password]" required></label>
+      <label>Confirm password <input type="password" name="customer[password_confirmation]" required></label>
+      <button type="submit" class="btn btn--primary btn--full">Activate</button>
+      <button type="submit" name="decline" class="btn btn--link">Decline invitation</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Activate account", "settings": [] }
+{% endschema %}

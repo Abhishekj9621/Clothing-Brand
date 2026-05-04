@@ -1,0 +1,25 @@
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" role="navigation" aria-label="Pagination" style="display:flex;justify-content:center;gap:6px;padding:32px 0;">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="btn btn--outline btn--sm" aria-label="{{ 'general.pagination.previous' | t }}">
+        {% render 'icon', icon: 'chevron-left', size: '14' %} {{ 'general.pagination.previous' | t }}
+      </a>
+    {%- endif -%}
+
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a href="{{ part.url }}" class="btn btn--outline btn--sm" style="min-width:40px;">{{ part.title }}</a>
+      {%- elsif part.title == paginate.current_page -%}
+        <span class="btn btn--primary btn--sm" style="min-width:40px;" aria-current="page">{{ part.title }}</span>
+      {%- else -%}
+        <span class="btn btn--outline btn--sm" style="min-width:40px; opacity:0.5;">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="btn btn--outline btn--sm" aria-label="{{ 'general.pagination.next' | t }}">
+        {{ 'general.pagination.next' | t }} {% render 'icon', icon: 'chevron-right', size: '14' %}
+      </a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

@@ -1,0 +1,96 @@
+<section class="main-cart" data-section-id="{{ section.id }}">
+  <div class="container container--narrow">
+    <header class="main-cart__header reveal">
+      <h1 class="main-cart__title h-display">{{ 'cart.title' | t | default: 'Your bag' }}</h1>
+      <p class="main-cart__count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</p>
+    </header>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty reveal">
+        <h2 class="cart-empty__title">{{ 'cart.empty' | t | default: 'Your bag is empty' }}</h2>
+        <p class="cart-empty__text">Discover our latest collection of handcrafted Anarkali kurtas.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+          {{ 'cart.continue_shopping' | t | default: 'Continue shopping' }}
+        </a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="main-cart__form" data-cart-form>
+        <div class="cart-items">
+          {%- for item in cart.items -%}
+            <article class="cart-item" data-cart-item data-key="{{ item.key }}">
+              <a href="{{ item.url }}" class="cart-item__media">
+                {%- if item.image != blank -%}
+                  {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.title }}
+                {%- endif -%}
+              </a>
+              <div class="cart-item__details">
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-item__variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                {%- if item.selling_plan_allocation -%}
+                  <p class="cart-item__plan">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                {%- endif -%}
+                <div class="cart-item__row">
+                  <div class="qty-selector qty-selector--sm" data-cart-qty>
+                    <button type="button" class="qty-selector__btn" data-cart-qty-decrease aria-label="Decrease">−</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="qty-selector__input" data-cart-qty-input data-key="{{ item.key }}">
+                    <button type="button" class="qty-selector__btn" data-cart-qty-increase aria-label="Increase">+</button>
+                  </div>
+                  <p class="cart-item__price">{{ item.final_line_price | money }}</p>
+                </div>
+                <button type="button" class="cart-item__remove" data-cart-remove data-key="{{ item.key }}">
+                  {{ 'cart.remove' | t | default: 'Remove' }}
+                </button>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        <aside class="cart-summary">
+          <div class="cart-summary__inner">
+            <h2 class="cart-summary__title">{{ 'cart.summary' | t | default: 'Order Summary' }}</h2>
+
+            <div class="cart-summary__row">
+              <span>{{ 'cart.subtotal' | t | default: 'Subtotal' }}</span>
+              <strong data-cart-subtotal>{{ cart.total_price | money }}</strong>
+            </div>
+
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              {%- for d in cart.cart_level_discount_applications -%}
+                <div class="cart-summary__row cart-summary__row--discount">
+                  <span>{{ d.title }}</span>
+                  <span>-{{ d.total_allocated_amount | money }}</span>
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+
+            <p class="cart-summary__shipping">{{ 'cart.shipping_note' | t | default: 'Shipping & taxes calculated at checkout.' }}</p>
+
+            <textarea name="note" placeholder="{{ 'cart.note_placeholder' | t | default: 'Order notes (optional)' }}" class="cart-summary__note">{{ cart.note }}</textarea>
+
+            <button type="submit" name="checkout" class="btn btn--primary btn--full btn--lg">
+              {{ 'cart.checkout' | t | default: 'Checkout' }}
+            </button>
+
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--link btn--full">
+              {{ 'cart.continue_shopping' | t | default: 'Continue shopping' }}
+            </a>
+
+            <ul class="cart-summary__trust">
+              <li>{% render 'icon', name: 'shield' %} Secure checkout</li>
+              <li>{% render 'icon', name: 'truck' %} Free shipping over ₹1999</li>
+            </ul>
+          </div>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

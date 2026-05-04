@@ -1,0 +1,99 @@
+{%- comment -%}
+  Product Card
+  Accepts:
+    - product (required)
+    - aspect_ratio: portrait | square | tall (default: settings.card_image_ratio)
+{%- endcomment -%}
+
+{%- liquid
+  assign aspect_ratio = aspect_ratio | default: settings.card_image_ratio
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign savings_pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+  assign sold_out = true
+  if product.available
+    assign sold_out = false
+  endif
+  assign first_available = product.selected_or_first_available_variant
+-%}
+
+<div class="product-card reveal" data-product-id="{{ product.id }}">
+  <div class="product-card__media-wrap">
+    <a href="{{ product.url }}" class="product-card__media-link" aria-label="{{ product.title | escape }}">
+      <div class="product-card__media" data-ratio="{{ aspect_ratio }}">
+        {%- if product.featured_image -%}
+          <img
+            class="primary"
+            src="{{ product.featured_image | image_url: width: 600 }}"
+            srcset="{{ product.featured_image | image_url: width: 300 }} 300w, {{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w"
+            sizes="(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw"
+            loading="lazy"
+            width="{{ product.featured_image.width }}"
+            height="{{ product.featured_image.height }}"
+            alt="{{ product.featured_image.alt | escape }}">
+
+          {%- if settings.card_show_secondary_image and product.images.size > 1 -%}
+            <img
+              class="secondary"
+              src="{{ product.images[1] | image_url: width: 600 }}"
+              srcset="{{ product.images[1] | image_url: width: 300 }} 300w, {{ product.images[1] | image_url: width: 600 }} 600w"
+              sizes="(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw"
+              loading="lazy"
+              width="{{ product.images[1].width }}"
+              height="{{ product.images[1].height }}"
+              alt="">
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+    </a>
+
+    {%- comment -%} Badges {%- endcomment -%}
+    <div class="product-card__badges">
+      {%- if sold_out -%}
+        <span class="product-card__badge product-card__badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        <span class="product-card__badge product-card__badge--sale">-{{ savings_pct }}%</span>
+      {%- endif -%}
+      {%- if product.tags contains 'new' or product.tags contains 'New' -%}
+        <span class="product-card__badge product-card__badge--new">New</span>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.card_show_wishlist -%}
+      <button class="product-card__wishlist" data-wishlist-toggle="{{ product.id }}" aria-label="Add to wishlist">
+        {% render 'icon', icon: 'heart', size: '18' %}
+      </button>
+    {%- endif -%}
+
+    {%- if settings.card_show_quick_add and first_available and product.available -%}
+      {%- if product.variants.size == 1 -%}
+        <button class="product-card__quick-add" data-quick-add="{{ first_available.id }}" aria-label="Quick add">
+          + {{ 'products.product.add_to_cart' | t }}
+        </button>
+      {%- else -%}
+        <a href="{{ product.url }}" class="product-card__quick-add">
+          + {{ 'products.product.quick_view' | t | default: 'Quick view' }}
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <a href="{{ product.url }}" class="product-card__info">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}
+      <span class="product-card__vendor">{{ product.vendor }}</span>
+    {%- endif -%}
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    <div class="product-card__price">
+      {%- if on_sale -%}
+        <span class="product-card__price-sale">{{ product.price | money }}</span>
+        <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+      {%- else -%}
+        <span>{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+  </a>
+</div>

@@ -1,0 +1,375 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Anarkali Luxe",
+    "theme_version": "1.0.0",
+    "theme_author": "Custom Build",
+    "theme_documentation_url": "https://shopify.dev",
+    "theme_support_url": "https://shopify.dev"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (Brown)",
+        "default": "#5C3A21"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary (Beige)",
+        "default": "#D4B896"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (Maroon)",
+        "default": "#7A1F2B"
+      },
+      {
+        "type": "color",
+        "id": "color_olive",
+        "label": "Olive Accent",
+        "default": "#6B6F3D"
+      },
+      {
+        "type": "header",
+        "content": "Background & Text"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page Background",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Card Surface",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Body Text",
+        "default": "#2B2018"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted Text",
+        "default": "#7A6B5D"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border",
+        "default": "#E8DFD3"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "type": "color",
+        "id": "color_button_bg",
+        "label": "Button Background",
+        "default": "#2B2018"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "Button Text",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale Tag",
+        "default": "#7A1F2B"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "Heading Font",
+        "options": [
+          { "value": "'Cormorant Garamond', serif", "label": "Cormorant Garamond (Serif)" },
+          { "value": "'Playfair Display', serif", "label": "Playfair Display (Serif)" },
+          { "value": "'DM Serif Display', serif", "label": "DM Serif Display" },
+          { "value": "'Inter', sans-serif", "label": "Inter (Modern Sans)" }
+        ],
+        "default": "'Cormorant Garamond', serif"
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "Body Font",
+        "options": [
+          { "value": "'Inter', sans-serif", "label": "Inter" },
+          { "value": "'Poppins', sans-serif", "label": "Poppins" },
+          { "value": "'Jost', sans-serif", "label": "Jost" },
+          { "value": "'Montserrat', sans-serif", "label": "Montserrat" }
+        ],
+        "default": "'Inter', sans-serif"
+      },
+      {
+        "type": "range",
+        "id": "font_base_size",
+        "label": "Base Font Size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 15
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading Scale",
+        "min": 100,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "default": 115
+      },
+      {
+        "type": "select",
+        "id": "heading_weight",
+        "label": "Heading Weight",
+        "options": [
+          { "value": "300", "label": "Light" },
+          { "value": "400", "label": "Regular" },
+          { "value": "500", "label": "Medium" },
+          { "value": "600", "label": "Semibold" }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_uppercase",
+        "label": "Uppercase Headings",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "letter_spacing",
+        "label": "Heading Letter Spacing",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "default": 1
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page Max Width",
+        "min": 1200,
+        "max": 1800,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "Section Vertical Spacing",
+        "min": 40,
+        "max": 140,
+        "step": 4,
+        "unit": "px",
+        "default": 80
+      },
+      {
+        "type": "range",
+        "id": "border_radius",
+        "label": "Corner Radius",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "grid_gap",
+        "label": "Grid Gap",
+        "min": 8,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      }
+    ]
+  },
+  {
+    "name": "Buttons",
+    "settings": [
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button Style",
+        "options": [
+          { "value": "solid", "label": "Solid" },
+          { "value": "outline", "label": "Outline" },
+          { "value": "underline", "label": "Underline" }
+        ],
+        "default": "solid"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_uppercase",
+        "label": "Uppercase Button Text",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "button_letter_spacing",
+        "label": "Button Letter Spacing",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "unit": "px",
+        "default": 2
+      }
+    ]
+  },
+  {
+    "name": "Product Cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image Aspect Ratio",
+        "options": [
+          { "value": "portrait", "label": "Portrait (3:4)" },
+          { "value": "square", "label": "Square (1:1)" },
+          { "value": "tall", "label": "Tall (2:3)" }
+        ],
+        "default": "portrait"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Show quick add button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_wishlist",
+        "label": "Show wishlist icon",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL",
+        "default": "https://facebook.com"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp",
+        "label": "WhatsApp Number (with country code, no +)",
+        "info": "Example: 919876543210"
+      }
+    ]
+  },
+  {
+    "name": "Currency & Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cart_show_free_shipping_bar",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in store currency)",
+        "default": "1999"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_currency_codes",
+        "label": "Show currency codes (e.g. INR ₹1,999)",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Favicon & Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo Width",
+        "min": 60,
+        "max": 220,
+        "step": 5,
+        "unit": "px",
+        "default": 130
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32x32 .png recommended"
+      }
+    ]
+  }
+]

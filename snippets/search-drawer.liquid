@@ -1,0 +1,19 @@
+<div id="search-drawer" class="search-drawer">
+  <div class="page-width">
+    <form action="{{ routes.search_url }}" method="get" class="search-drawer__form" role="search">
+      <button type="submit" class="search-drawer__submit" aria-label="Search">
+        {% render 'icon', icon: 'search', size: '22' %}
+      </button>
+      <input
+        type="search"
+        name="q"
+        class="search-drawer__input"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        aria-label="Search">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="search-drawer__close" data-drawer-close aria-label="Close">
+        {% render 'icon', icon: 'close', size: '20' %}
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,169 @@
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="site-footer__grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'brand' -%}
+            <div class="site-footer__brand" {{ block.shopify_attributes }}>
+              {%- if block.settings.logo != blank -%}
+                <img src="{{ block.settings.logo | image_url: width: 200 }}" alt="{{ shop.name | escape }}" style="max-width:140px; margin-bottom:16px; filter:brightness(0) invert(1);" loading="lazy">
+              {%- else -%}
+                <h3>{{ block.settings.title | default: shop.name }}</h3>
+              {%- endif -%}
+              <p>{{ block.settings.text }}</p>
+              {%- if settings.social_whatsapp != blank -%}
+                <a href="https://wa.me/{{ settings.social_whatsapp }}" target="_blank" rel="noopener" class="btn btn--secondary btn--sm" style="margin-top:18px;">
+                  {% render 'icon', icon: 'whatsapp', size: '16' %} Chat with us
+                </a>
+              {%- endif -%}
+            </div>
+
+          {%- when 'menu' -%}
+            <div {{ block.shopify_attributes }}>
+              <h4 class="site-footer__heading">{{ block.settings.title }}</h4>
+              <div class="site-footer__links">
+                {%- if block.settings.menu != blank -%}
+                  {%- for link in linklists[block.settings.menu].links -%}
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+            </div>
+
+          {%- when 'newsletter' -%}
+            <div {{ block.shopify_attributes }}>
+              <h4 class="site-footer__heading">{{ block.settings.title }}</h4>
+              <p style="font-size:0.88rem; opacity:0.8; margin-bottom:14px;">{{ block.settings.text }}</p>
+              {%- form 'customer', class: 'newsletter-footer-form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div style="display:flex; gap:6px;">
+                  <input type="email" name="contact[email]" placeholder="{{ 'general.newsletter.placeholder' | t }}" required style="flex:1; padding:12px 14px; background:transparent; border:1px solid rgba(255,255,255,0.3); border-radius:var(--radius); color:#fff; font-size:0.85rem;">
+                  <button type="submit" style="padding:12px 16px; background:var(--color-bg); color:var(--color-text); border-radius:var(--radius); font-size:0.78rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:500;">→</button>
+                </div>
+                {%- if form.posted_successfully? -%}
+                  <p style="margin-top:10px; font-size:0.82rem; color:#9ec5a8;">✓ {{ 'general.newsletter.success' | t }}</p>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <div>
+        © {{ 'now' | date: '%Y' }} {{ shop.name }} · All rights reserved
+      </div>
+
+      <div class="site-footer__social">
+        {%- if settings.social_instagram != blank -%}
+          <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', icon: 'instagram', size: '16' %}</a>
+        {%- endif -%}
+        {%- if settings.social_facebook != blank -%}
+          <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', icon: 'facebook', size: '16' %}</a>
+        {%- endif -%}
+        {%- if settings.social_pinterest != blank -%}
+          <a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', icon: 'pinterest', size: '16' %}</a>
+        {%- endif -%}
+        {%- if settings.social_youtube != blank -%}
+          <a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', icon: 'youtube', size: '16' %}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_payments -%}
+        <div class="site-footer__payments">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo (white version)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Brand name",
+          "default": "Anarkali Luxe"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "About",
+          "default": "Crafted with love. Inspired by tradition. Designed for the modern woman."
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Stay In Touch"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Be the first to hear about new collections, private sales, and styling tips."
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "brand" },
+      { "type": "menu", "settings": { "title": "Shop", "menu": "footer" } },
+      { "type": "menu", "settings": { "title": "Help" } },
+      { "type": "menu", "settings": { "title": "Company" } },
+      { "type": "newsletter" }
+    ]
+  },
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

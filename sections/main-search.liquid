@@ -1,0 +1,44 @@
+{%- paginate search.results by 24 -%}
+<section class="main-search">
+  <div class="container">
+    <header class="page-header page-header--center reveal">
+      <h1 class="page-header__title h-display">{{ 'search.title' | t | default: 'Search' }}</h1>
+      <form action="{{ routes.search_url }}" method="get" class="search-form-large">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t | default: 'What are you looking for?' }}">
+        <button type="submit" class="btn btn--primary">{{ 'search.button' | t | default: 'Search' }}</button>
+      </form>
+      {%- if search.performed -%}
+        <p class="search-meta">{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for "<strong>{{ search.terms }}</strong>"</p>
+      {%- endif -%}
+    </header>
+
+    {%- if search.performed -%}
+      {%- if search.results.size > 0 -%}
+        <div class="product-grid" style="--cols-d: 4; --cols-m: 2;">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- else -%}
+              <article class="article-card">
+                <div class="article-card__content">
+                  <h2 class="article-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                  <p class="article-card__excerpt">{{ item.content | default: item.excerpt | strip_html | truncatewords: 22 }}</p>
+                </div>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="search-empty">
+          <p>No results found. Try a different keyword.</p>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

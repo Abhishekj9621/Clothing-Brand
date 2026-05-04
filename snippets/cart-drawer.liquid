@@ -1,0 +1,91 @@
+<div id="cart-drawer" class="drawer drawer--right" aria-labelledby="cart-drawer-title">
+  <div class="drawer__header">
+    <h2 class="drawer__title" id="cart-drawer-title">{{ 'general.cart.title' | t }}</h2>
+    <button class="drawer__close" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icon', icon: 'close', size: '20' %}
+    </button>
+  </div>
+
+  {%- if settings.cart_show_free_shipping_bar -%}
+    {%- assign threshold_int = settings.free_shipping_threshold | times: 1 -%}
+    {%- assign threshold_cents = threshold_int | times: 100 -%}
+    {%- if cart.item_count > 0 and threshold_cents > 0 -%}
+      {%- assign progress = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+      {%- if progress > 100 -%}{%- assign progress = 100 -%}{%- endif -%}
+      <div class="cart-drawer__progress">
+        {%- if cart.total_price >= threshold_cents -%}
+          <strong>🎉 {{ 'general.cart.free_shipping_unlocked' | t }}</strong>
+        {%- else -%}
+          {%- assign remaining = threshold_cents | minus: cart.total_price -%}
+          {{ 'general.cart.free_shipping_progress' | t: amount: remaining | money }}
+        {%- endif -%}
+        <div class="cart-drawer__progress-bar">
+          <div class="cart-drawer__progress-fill" style="width: {{ progress }}%"></div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <div class="drawer__body">
+    {%- if cart.item_count > 0 -%}
+      {%- for item in cart.items -%}
+        <div class="cart-line-item" data-line-key="{{ item.key }}">
+          <a href="{{ item.url }}" class="cart-line-item__image">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" loading="lazy" width="80" height="107">
+            {%- endif -%}
+          </a>
+          <div class="cart-line-item__info">
+            <div>
+              <a href="{{ item.url }}">
+                <div class="cart-line-item__title">{{ item.product.title }}</div>
+              </a>
+              {%- unless item.variant.title contains 'Default' -%}
+                <div class="cart-line-item__variant">{{ item.variant.title }}</div>
+              {%- endunless -%}
+            </div>
+            <div class="cart-line-item__bottom">
+              <div class="cart-line-item__qty qty-selector">
+                <button data-action="decrease" aria-label="Decrease">
+                  {% render 'icon', icon: 'minus', size: '14' %}
+                </button>
+                <input type="number" value="{{ item.quantity }}" min="0" data-key="{{ item.key }}" aria-label="Quantity">
+                <button data-action="increase" aria-label="Increase">
+                  {% render 'icon', icon: 'plus', size: '14' %}
+                </button>
+              </div>
+              <div class="cart-line-item__price">{{ item.final_line_price | money }}</div>
+            </div>
+            <button class="cart-line-item__remove" data-cart-remove="{{ item.key }}">
+              {{ 'general.cart.remove' | t }}
+            </button>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="cart-empty">
+        {% render 'icon', icon: 'bag', size: '48' %}
+        <p>{{ 'general.cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary" data-drawer-close>
+          {{ 'general.cart.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="drawer__footer cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'general.cart.subtotal' | t }}</span>
+        <span class="cart-drawer__subtotal-amount">{{ cart.total_price | money }}</span>
+      </div>
+      <a href="{{ routes.cart_url }}" class="btn btn--outline btn--full" style="margin-bottom:8px;">
+        {{ 'general.cart.view_cart' | t }}
+      </a>
+      <a href="/checkout" class="btn btn--primary btn--full">
+        {{ 'general.cart.checkout' | t }}
+      </a>
+      <p class="cart-drawer__shipping-note">Shipping & taxes calculated at checkout</p>
+    </div>
+  {%- endif -%}
+</div>

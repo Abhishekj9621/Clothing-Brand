@@ -1,0 +1,51 @@
+<section class="customer customer--account">
+  <div class="container">
+    <header class="customer__header reveal">
+      <h1 class="customer__title h-display">{{ 'customer.account.title' | t | default: 'My account' }}</h1>
+      <p class="customer__subtitle">Welcome back, {{ customer.first_name | default: customer.email }}.</p>
+      <a href="{{ routes.account_logout_url }}" class="btn btn--link">Sign out</a>
+    </header>
+
+    <div class="account-grid">
+      <div class="account-orders">
+        <h2>{{ 'customer.orders.title' | t | default: 'Order history' }}</h2>
+        {%- if customer.orders.size > 0 -%}
+          {%- paginate customer.orders by 12 -%}
+            <table class="orders-table">
+              <thead>
+                <tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | date: '%b %d, %Y' }}</td>
+                    <td><span class="badge badge--{{ order.fulfillment_status | default: 'pending' }}">{{ order.fulfillment_status_label | default: 'Processing' }}</span></td>
+                    <td>{{ order.total_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+            {% render 'pagination', paginate: paginate %}
+          {%- endpaginate -%}
+        {%- else -%}
+          <p>You haven't placed any orders yet.</p>
+        {%- endif -%}
+      </div>
+
+      <aside class="account-sidebar">
+        <h2>{{ 'customer.addresses.title' | t | default: 'Addresses' }}</h2>
+        {%- if customer.default_address -%}
+          <address class="address-card">
+            {{ customer.default_address | format_address }}
+          </address>
+        {%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="btn btn--outline btn--full">Manage addresses</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

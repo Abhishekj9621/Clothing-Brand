@@ -1,0 +1,102 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign products_to_show = section.settings.products_to_show
+-%}
+
+<section class="section product-carousel" data-section-id="{{ section.id }}">
+  <div class="container">
+    <header class="section__header section__header--row reveal">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section__heading h-display">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      <div class="section__nav">
+        {%- if section.settings.view_all_link != blank -%}
+          <a href="{{ collection.url | default: '#' }}" class="section__link">
+            {{ section.settings.view_all_label | default: 'View all' }}
+            {% render 'icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
+        <div class="carousel-nav">
+          <button class="carousel-nav__btn" data-carousel-prev aria-label="{{ 'general.previous' | t }}">
+            {% render 'icon', name: 'chevron-left' %}
+          </button>
+          <button class="carousel-nav__btn" data-carousel-next aria-label="{{ 'general.next' | t }}">
+            {% render 'icon', name: 'chevron-right' %}
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="carousel" data-carousel>
+      <div class="carousel__track" data-carousel-track style="--cols-d: {{ section.settings.columns_desktop }}; --cols-m: {{ section.settings.columns_mobile }};">
+        {%- if collection.products.size > 0 -%}
+          {%- for product in collection.products limit: products_to_show -%}
+            <div class="carousel__slide">
+              {% render 'product-card', product: product %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            <div class="carousel__slide">
+              <div class="product-card product-card--placeholder">
+                <div class="product-card__media ratio ratio--portrait">
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                </div>
+                <div class="product-card__info">
+                  <h3 class="product-card__title">{{ 'products.product.placeholder_title' | t | default: 'Product title' }}</h3>
+                  <p class="product-card__price">₹ 2,499</p>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product carousel",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Just in" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New Arrivals" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop slides per view",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Mobile slides per view",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 2
+    },
+    { "type": "checkbox", "id": "view_all_link", "label": "Show 'View all' link", "default": true },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" }
+  ],
+  "presets": [{ "name": "Product carousel" }]
+}
+{% endschema %}

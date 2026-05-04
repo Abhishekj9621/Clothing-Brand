@@ -1,0 +1,46 @@
+<div id="mobile-menu" class="drawer drawer--left">
+  <div class="drawer__header">
+    <span class="drawer__title">{{ 'general.accessibility.menu' | t }}</span>
+    <button class="drawer__close" data-drawer-close aria-label="Close">
+      {% render 'icon', icon: 'close', size: '20' %}
+    </button>
+  </div>
+  <div class="drawer__body">
+    <nav class="mobile-nav" aria-label="Mobile">
+      {%- for link in linklists.main-menu.links -%}
+        <div class="mobile-nav__item">
+          {%- if link.links.size > 0 -%}
+            <button class="mobile-nav__toggle" aria-expanded="false">
+              <span>{{ link.title }}</span>
+              {% render 'icon', icon: 'chevron-down', size: '18' %}
+            </button>
+            <div class="mobile-nav__sub">
+              <a href="{{ link.url }}">View all {{ link.title }}</a>
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}">{{ child.title }}</a>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </nav>
+  </div>
+  <div class="drawer__footer">
+    {%- if shop.customer_accounts_enabled -%}
+      {%- if customer -%}
+        <a href="{{ routes.account_url }}" class="btn btn--outline btn--full" style="margin-bottom:8px;">
+          {{ 'customer.account.title' | t }}
+        </a>
+        <a href="{{ routes.account_logout_url }}" class="btn btn--ghost btn--full">
+          {{ 'customer.account.logout' | t }}
+        </a>
+      {%- else -%}
+        <a href="{{ routes.account_login_url }}" class="btn btn--primary btn--full">
+          {{ 'customer.login.sign_in' | t }}
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

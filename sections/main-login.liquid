@@ -1,0 +1,48 @@
+<section class="customer customer--login">
+  <div class="container container--xnarrow">
+    <header class="customer__header reveal">
+      <h1 class="customer__title h-display">{{ 'customer.login.title' | t | default: 'Sign in' }}</h1>
+      <p class="customer__subtitle">Welcome back. Sign in to your account.</p>
+    </header>
+
+    <div id="recover" class="customer__recover" hidden>
+      <h2 class="customer__title h-display">{{ 'customer.recover.title' | t | default: 'Reset password' }}</h2>
+      <p>{{ 'customer.recover.subtext' | t | default: "Enter your email and we'll send you a reset link." }}</p>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-success">{{ 'customer.recover.success' | t | default: 'Check your inbox for a reset link.' }}</p>
+        {%- endif -%}
+        <label>Email <input type="email" name="email" required></label>
+        <button type="submit" class="btn btn--primary btn--full">Send reset link</button>
+      {%- endform -%}
+      <button type="button" class="btn btn--link" data-recover-cancel>Cancel</button>
+    </div>
+
+    <div id="login" class="customer__login">
+      {%- form 'customer_login' -%}
+        {%- if form.errors -%}<div class="form-error">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label>Email <input type="email" name="customer[email]" required autocomplete="email"></label>
+        <label>Password <input type="password" name="customer[password]" required autocomplete="current-password"></label>
+        <button type="submit" class="btn btn--primary btn--full">Sign in</button>
+        <button type="button" class="btn btn--link" data-recover-trigger>Forgot password?</button>
+      {%- endform -%}
+      <p class="customer__alt">New here? <a href="{{ routes.account_register_url }}">Create an account</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var trigger = document.querySelector('[data-recover-trigger]');
+    var cancel = document.querySelector('[data-recover-cancel]');
+    var login = document.getElementById('login');
+    var recover = document.getElementById('recover');
+    if (trigger) trigger.addEventListener('click', function () { login.hidden = true; recover.hidden = false; });
+    if (cancel) cancel.addEventListener('click', function () { recover.hidden = true; login.hidden = false; });
+    {% if recover_password == 'true' %} login.hidden = true; recover.hidden = false; {% endif %}
+  })();
+</script>
+
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

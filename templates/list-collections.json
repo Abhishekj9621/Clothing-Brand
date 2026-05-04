@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "All Collections",
+        "columns": 3,
+        "image_ratio": "portrait"
+      }
+    }
+  },
+  "order": ["main"]
+}

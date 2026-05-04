@@ -1,0 +1,15 @@
+<section class="main-page">
+  <div class="container container--narrow">
+    <header class="page-header reveal">
+      <h1 class="page-header__title h-display">{{ page.title }}</h1>
+    </header>
+    <article class="page-content rte reveal">{{ page.content }}</article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

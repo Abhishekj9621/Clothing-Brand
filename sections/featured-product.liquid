@@ -1,0 +1,46 @@
+{%- liquid
+  assign product = all_products[section.settings.product]
+-%}
+
+<section class="section featured-product">
+  <div class="container">
+    {%- if product != blank and product != empty -%}
+      <div class="featured-product__grid">
+        <div class="featured-product__media reveal">
+          {%- if product.featured_media != blank -%}
+            {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400,600,800,1000,1200' }}
+          {%- endif -%}
+        </div>
+        <div class="featured-product__content reveal">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="section__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          <h2 class="featured-product__title h-display">{{ product.title }}</h2>
+          <div class="featured-product__price">
+            {%- if product.compare_at_price > product.price -%}
+              <span class="price--sale">{{ product.price | money }}</span>
+              <s class="price--compare">{{ product.compare_at_price | money }}</s>
+            {%- else -%}
+              <span>{{ product.price | money }}</span>
+            {%- endif -%}
+          </div>
+          <div class="featured-product__description rte">{{ product.description | truncate: 280 }}</div>
+          <a href="{{ product.url }}" class="btn btn--primary">{{ 'products.product.view' | t | default: 'View product' }}</a>
+        </div>
+      </div>
+    {%- else -%}
+      <p class="featured-product__empty">{{ 'products.product.placeholder_product' | t | default: 'Select a product in the theme editor.' }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured" },
+    { "type": "product", "id": "product", "label": "Product" }
+  ],
+  "presets": [{ "name": "Featured product" }]
+}
+{% endschema %}

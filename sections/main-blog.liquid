@@ -1,0 +1,34 @@
+{%- paginate blog.articles by 12 -%}
+<section class="main-blog">
+  <div class="container">
+    <header class="page-header page-header--center reveal">
+      <h1 class="page-header__title h-display">{{ blog.title }}</h1>
+    </header>
+    <div class="blog-grid">
+      {%- for article in blog.articles -%}
+        <article class="article-card reveal" style="--delay: {{ forloop.index0 | times: 80 }}ms;">
+          <a href="{{ article.url }}" class="article-card__media ratio ratio--landscape">
+            {%- if article.image != blank -%}
+              {{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '300,400,600,800', alt: article.image.alt }}
+            {%- endif -%}
+          </a>
+          <div class="article-card__content">
+            <p class="article-card__meta">
+              <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %d, %Y' }}</time>
+              {%- if article.tags.size > 0 -%}<span> · {{ article.tags | first }}</span>{%- endif -%}
+            </p>
+            <h2 class="article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+            <p class="article-card__excerpt">{{ article.excerpt | default: article.content | strip_html | truncatewords: 22 }}</p>
+            <a href="{{ article.url }}" class="article-card__link">Read more {% render 'icon', name: 'arrow-right' %}</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "eyebrow": "Festive '26 Edit",
+        "heading": "Timeless Anarkali, Made for Today",
+        "subheading": "<p>Hand-block prints, flowing silhouettes, and moments worth remembering.</p>",
+        "button_label": "Shop the Collection",
+        "button_link": "/collections/all",
+        "button_label_2": "Explore Lookbook",
+        "button_link_2": "/pages/lookbook",
+        "height": "large",
+        "min_height": 80,
+        "overlay_opacity": 30,
+        "content_align": "middle-center",
+        "text_align": "center"
+      }
+    },
+    "marquee": {
+      "type": "rich-text",
+      "settings": { "text_align": "center" },
+      "blocks": {
+        "eyebrow": { "type": "eyebrow", "settings": { "text": "Crafted in India · Worn worldwide" } }
+      },
+      "block_order": ["eyebrow"]
+    },
+    "collections": {
+      "type": "featured-collections",
+      "settings": {
+        "eyebrow": "Curated edits",
+        "heading": "Shop by Occasion",
+        "subheading": "From everyday elegance to wedding-ready statements.",
+        "columns": 3,
+        "layout": "uniform",
+        "image_ratio": "portrait",
+        "gap": 20
+      },
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "title": "Festive", "subtitle": "Bold prints, golden accents", "cta": "Shop festive" } },
+        "c2": { "type": "collection", "settings": { "title": "Everyday", "subtitle": "Cotton kurtas to live in", "cta": "Shop everyday" } },
+        "c3": { "type": "collection", "settings": { "title": "Wedding Guest", "subtitle": "Heirloom-worthy maroon & olive", "cta": "Shop wedding" } }
+      },
+      "block_order": ["c1", "c2", "c3"]
+    },
+    "new-arrivals": {
+      "type": "product-carousel",
+      "settings": {
+        "eyebrow": "Just in",
+        "heading": "New Arrivals",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": 2,
+        "view_all_link": true,
+        "view_all_label": "View all"
+      }
+    },
+    "editorial": {
+      "type": "editorial",
+      "settings": {
+        "eyebrow": "Our craft",
+        "heading": "Hand-block printed in Jaipur",
+        "text": "<p>Every Anarkali is born of an ancient craft — wooden blocks pressed by hand, dyes mixed in copper urns, fabric cured in the Rajasthani sun. We work with artisans whose families have practiced this for generations.</p>",
+        "button_label": "Read our story",
+        "button_link": "/pages/about",
+        "button_style": "outline",
+        "image_position": "left",
+        "image_ratio": "tall"
+      }
+    },
+    "bestsellers": {
+      "type": "product-carousel",
+      "settings": {
+        "eyebrow": "Loved most",
+        "heading": "Bestsellers",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": 2
+      }
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "settings": {
+        "eyebrow": "Lookbook",
+        "heading": "Festive '26",
+        "subheading": "An ode to heirloom palettes."
+      },
+      "blocks": {
+        "t1": { "type": "tile", "settings": { "label": "Edit 01", "title": "The Ochre Story" } },
+        "t2": { "type": "tile", "settings": { "label": "Edit 02", "title": "Forest & Gold" } },
+        "t3": { "type": "tile", "settings": { "label": "Edit 03", "title": "Maroon Memoirs" } },
+        "t4": { "type": "tile", "settings": { "label": "Edit 04", "title": "Earth Tones" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Loved by 50,000+ women",
+        "heading": "What our customers say",
+        "columns_desktop": 3
+      },
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "quote": "The fit, the fabric, the prints — every detail feels considered. I get compliments every time.", "name": "Aanya M.", "location": "Mumbai, IN" } },
+        "t2": { "type": "testimonial", "settings": { "quote": "Wore it to my best friend's mehendi and felt like a dream. Quality is unreal for the price.", "name": "Riya S.", "location": "Bengaluru, IN" } },
+        "t3": { "type": "testimonial", "settings": { "quote": "Finally an Indian wear brand that gets the modern aesthetic without losing the heritage feel.", "name": "Priya K.", "location": "Delhi, IN" } }
+      },
+      "block_order": ["t1", "t2", "t3"]
+    },
+    "instagram": {
+      "type": "instagram-feed",
+      "settings": {
+        "eyebrow": "@anarkaliluxe",
+        "heading": "Tagged & Loved",
+        "handle": "@anarkaliluxe",
+        "columns_desktop": 5,
+        "columns_mobile": 2
+      },
+      "blocks": {
+        "i1": { "type": "image", "settings": {} },
+        "i2": { "type": "image", "settings": {} },
+        "i3": { "type": "image", "settings": {} },
+        "i4": { "type": "image", "settings": {} },
+        "i5": { "type": "image", "settings": {} }
+      },
+      "block_order": ["i1", "i2", "i3", "i4", "i5"]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Stay in the loop",
+        "heading": "Be the first to shop new drops",
+        "subheading": "Plus 10% off your first order, exclusive previews, and styling notes — delivered occasionally, never spammy.",
+        "note": "By subscribing you agree to our Privacy Policy.",
+        "bg_style": "muted"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "collections",
+    "new-arrivals",
+    "editorial",
+    "bestsellers",
+    "lookbook",
+    "testimonials",
+    "instagram",
+    "newsletter"
+  ]
+}

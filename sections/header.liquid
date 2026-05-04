@@ -1,0 +1,208 @@
+<header class="site-header">
+  <div class="page-width">
+    <div class="site-header__inner">
+
+      <button class="header-mobile-toggle" data-drawer-open="mobile-menu" aria-label="Open menu">
+        {% render 'icon', icon: 'menu', size: '24' %}
+      </button>
+
+      <nav class="site-header__nav" aria-label="Primary">
+        {%- assign menu = section.settings.menu | default: linklists.main-menu -%}
+        {%- for link in menu.links -%}
+          {%- assign has_mega = false -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'mega_menu' and block.settings.parent_link == link.title -%}
+              {%- assign has_mega = true -%}
+              {%- assign mega_block = block -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          <div class="site-header__nav-item {% if has_mega %}has-mega{% endif %}">
+            <a href="{{ link.url }}" class="site-header__nav-link">{{ link.title }}</a>
+            {%- if has_mega -%}
+              <div class="mega-menu">
+                {%- assign cols = mega_block.settings | json -%}
+
+                {%- if mega_block.settings.col1_title != blank or mega_block.settings.col1_menu != blank -%}
+                  <div>
+                    <div class="mega-menu__col-title">{{ mega_block.settings.col1_title }}</div>
+                    <ul class="mega-menu__list">
+                      {%- if mega_block.settings.col1_menu != blank -%}
+                        {%- for child in linklists[mega_block.settings.col1_menu].links -%}
+                          <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+
+                {%- if mega_block.settings.col2_title != blank or mega_block.settings.col2_menu != blank -%}
+                  <div>
+                    <div class="mega-menu__col-title">{{ mega_block.settings.col2_title }}</div>
+                    <ul class="mega-menu__list">
+                      {%- if mega_block.settings.col2_menu != blank -%}
+                        {%- for child in linklists[mega_block.settings.col2_menu].links -%}
+                          <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+
+                {%- if mega_block.settings.col3_title != blank or mega_block.settings.col3_menu != blank -%}
+                  <div>
+                    <div class="mega-menu__col-title">{{ mega_block.settings.col3_title }}</div>
+                    <ul class="mega-menu__list">
+                      {%- if mega_block.settings.col3_menu != blank -%}
+                        {%- for child in linklists[mega_block.settings.col3_menu].links -%}
+                          <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+
+                {%- if mega_block.settings.feature_image -%}
+                  <a href="{{ mega_block.settings.feature_link }}" class="mega-menu__feature">
+                    <img src="{{ mega_block.settings.feature_image | image_url: width: 400 }}" alt="{{ mega_block.settings.feature_caption | escape }}" loading="lazy" width="400" height="500">
+                    {%- if mega_block.settings.feature_caption != blank -%}
+                      <div class="mega-menu__feature-caption">{{ mega_block.settings.feature_caption }}</div>
+                    {%- endif -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </nav>
+
+      <a href="{{ routes.root_url }}" class="site-header__logo">
+        {%- if settings.logo != blank -%}
+          <img src="{{ settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" style="max-width:{{ settings.logo_width }}px;" width="{{ settings.logo_width }}" height="{{ settings.logo_width | divided_by: 3 }}">
+        {%- else -%}
+          {{ shop.name }}
+        {%- endif -%}
+      </a>
+
+      <div class="site-header__actions">
+        <button class="header-action header-action--search" data-search-open aria-label="{{ 'general.search.search' | t }}">
+          {% render 'icon', icon: 'search', size: '20' %}
+        </button>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="header-action" aria-label="{{ 'customer.account.title' | t }}">
+            {% render 'icon', icon: 'user', size: '20' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.show_wishlist -%}
+          <a href="/pages/wishlist" class="header-action" aria-label="Wishlist" style="position:relative;">
+            {% render 'icon', icon: 'heart', size: '20' %}
+            <span class="header-action__count" data-wishlist-count style="display:none;">0</span>
+          </a>
+        {%- endif -%}
+        <button class="header-action" data-drawer-open="cart-drawer" aria-label="{{ 'general.cart.title' | t }}">
+          {% render 'icon', icon: 'bag', size: '20' %}
+          <span class="header-action__count" data-cart-count {% if cart.item_count == 0 %}style="display:none;"{% endif %}>{{ cart.item_count }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show wishlist icon",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "Mega menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_link",
+          "label": "Parent link title",
+          "info": "Must match a top-level menu item title exactly"
+        },
+        {
+          "type": "header",
+          "content": "Column 1"
+        },
+        {
+          "type": "text",
+          "id": "col1_title",
+          "label": "Title"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_menu",
+          "label": "Menu"
+        },
+        {
+          "type": "header",
+          "content": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "col2_title",
+          "label": "Title"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_menu",
+          "label": "Menu"
+        },
+        {
+          "type": "header",
+          "content": "Column 3"
+        },
+        {
+          "type": "text",
+          "id": "col3_title",
+          "label": "Title"
+        },
+        {
+          "type": "link_list",
+          "id": "col3_menu",
+          "label": "Menu"
+        },
+        {
+          "type": "header",
+          "content": "Feature image"
+        },
+        {
+          "type": "image_picker",
+          "id": "feature_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "feature_caption",
+          "label": "Caption",
+          "default": "Shop the look"
+        },
+        {
+          "type": "url",
+          "id": "feature_link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

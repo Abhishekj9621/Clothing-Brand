@@ -1,0 +1,39 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "title": "Anarkali Luxe",
+            "text": "Hand-crafted Anarkalis & kurtas, made in Jaipur with love."
+          }
+        },
+        "menu-1": {
+          "type": "menu",
+          "settings": { "title": "Shop", "menu": "footer" }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": { "title": "Help", "menu": "footer" }
+        },
+        "menu-3": {
+          "type": "menu",
+          "settings": { "title": "About", "menu": "footer" }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Join the list",
+            "text": "Be the first to know about new drops & exclusive offers."
+          }
+        }
+      },
+      "block_order": ["brand", "menu-1", "menu-2", "menu-3", "newsletter"]
+    }
+  },
+  "order": ["footer"]
+}

@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_vendor": false,
+        "show_reviews": true,
+        "show_tax_note": true,
+        "show_trust_badges": true,
+        "trust_1": "Free shipping over ₹1999",
+        "trust_2": "7-day easy returns",
+        "trust_3": "Secure checkout",
+        "trust_4": "Crafted in India"
+      },
+      "blocks": {
+        "description": { "type": "description", "settings": { "title": "Description" } },
+        "fabric": { "type": "text", "settings": { "title": "Fabric & Care", "content": "<p>100% rayon. Hand wash separately in cold water. Iron on low heat. Do not bleach.</p>" } },
+        "shipping": { "type": "shipping", "settings": { "title": "Shipping & Returns", "content": "<p>Free shipping on orders above ₹1999. Easy 7-day returns and exchanges. COD available across India.</p>" } }
+      },
+      "block_order": ["description", "fabric", "shipping"]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also love",
+        "products_to_show": 8,
+        "columns_desktop": 4
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

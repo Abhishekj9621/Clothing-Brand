@@ -1,0 +1,43 @@
+<div id="quick-view-modal" class="modal" aria-hidden="true">
+  <button class="modal__close" data-drawer-close aria-label="Close">
+    {% render 'icon', icon: 'close', size: '20' %}
+  </button>
+  <div class="modal__content">
+    <div class="modal__content-body" style="padding:32px;">
+      <div style="padding:80px;text-align:center;">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<div id="size-guide-modal" class="modal" aria-hidden="true">
+  <div class="modal__content" style="padding: 40px;">
+    <button class="modal__close" aria-label="Close">
+      {% render 'icon', icon: 'close', size: '20' %}
+    </button>
+    <h2 style="margin-bottom:24px;">{{ 'products.product.size_guide' | t }}</h2>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr style="background:var(--color-secondary);">
+            <th style="padding:14px; text-align:left; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; font-size:0.85rem;">Size</th>
+            <th style="padding:14px; text-align:left; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; font-size:0.85rem;">Bust (in)</th>
+            <th style="padding:14px; text-align:left; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; font-size:0.85rem;">Waist (in)</th>
+            <th style="padding:14px; text-align:left; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; font-size:0.85rem;">Hips (in)</th>
+            <th style="padding:14px; text-align:left; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; font-size:0.85rem;">Length (in)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:14px; border-bottom:1px solid var(--color-border);">XS</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">32</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">26</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">35</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">52</td></tr>
+          <tr><td style="padding:14px; border-bottom:1px solid var(--color-border);">S</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">34</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">28</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">37</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">52</td></tr>
+          <tr><td style="padding:14px; border-bottom:1px solid var(--color-border);">M</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">36</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">30</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">39</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">53</td></tr>
+          <tr><td style="padding:14px; border-bottom:1px solid var(--color-border);">L</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">38</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">32</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">41</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">53</td></tr>
+          <tr><td style="padding:14px; border-bottom:1px solid var(--color-border);">XL</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">40</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">34</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">43</td><td style="padding:14px; border-bottom:1px solid var(--color-border);">54</td></tr>
+          <tr><td style="padding:14px;">XXL</td><td style="padding:14px;">42</td><td style="padding:14px;">36</td><td style="padding:14px;">45</td><td style="padding:14px;">54</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px; font-size:0.85rem; color:var(--color-text-muted);">
+      <strong>How to measure:</strong> Use a flexible measuring tape and measure your bust at the fullest part, waist at the smallest part, and hips at the widest part. For best fit, refer to the garment-specific size chart on each product page.
+    </p>
+  </div>
+</div>

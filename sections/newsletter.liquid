@@ -1,0 +1,72 @@
+<section
+  class="section newsletter newsletter--{{ section.settings.bg_style }}"
+  {% if section.settings.bg_image != blank %}
+    style="background-image: url({{ section.settings.bg_image | image_url: width: 2000 }});"
+  {% endif %}
+>
+  {%- if section.settings.bg_image != blank -%}<div class="newsletter__overlay"></div>{%- endif -%}
+  <div class="container">
+    <div class="newsletter__inner reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="newsletter__heading h-display">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="newsletter__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      {%- form 'customer', class: 'newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="hidden" name="contact[accepts_marketing]" value="true">
+        <div class="newsletter__field">
+          <input
+            type="email"
+            name="contact[email]"
+            id="newsletter-email-{{ section.id }}"
+            placeholder="{{ 'newsletter.email_placeholder' | t }}"
+            required
+            autocomplete="email"
+          >
+          <button type="submit" class="btn btn--primary">{{ 'newsletter.button_label' | t }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter__success">{{ 'newsletter.success' | t }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="newsletter__error">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+      {%- endform -%}
+
+      {%- if section.settings.note != blank -%}
+        <p class="newsletter__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Stay in the loop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Be the first to shop new drops" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Plus 10% off your first order, exclusive previews, and styling notes — delivered occasionally, never spammy." },
+    { "type": "text", "id": "note", "label": "Fine print", "default": "By subscribing you agree to our Privacy Policy." },
+    {
+      "type": "select",
+      "id": "bg_style",
+      "label": "Background",
+      "options": [
+        { "value": "muted", "label": "Soft beige" },
+        { "value": "dark", "label": "Dark" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "muted"
+    },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (if image style)" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

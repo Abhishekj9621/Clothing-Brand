@@ -1,0 +1,25 @@
+<section class="customer customer--register">
+  <div class="container container--xnarrow">
+    <header class="customer__header reveal">
+      <h1 class="customer__title h-display">{{ 'customer.register.title' | t | default: 'Create account' }}</h1>
+      <p class="customer__subtitle">Join us — get 10% off your first order.</p>
+    </header>
+
+    {%- form 'create_customer' -%}
+      {%- if form.errors -%}<div class="form-error">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="form-grid form-grid--2">
+        <label>First name <input type="text" name="customer[first_name]" required autocomplete="given-name"></label>
+        <label>Last name <input type="text" name="customer[last_name]" required autocomplete="family-name"></label>
+      </div>
+      <label>Email <input type="email" name="customer[email]" required autocomplete="email"></label>
+      <label>Password <input type="password" name="customer[password]" required autocomplete="new-password"></label>
+      <button type="submit" class="btn btn--primary btn--full">Create account</button>
+    {%- endform -%}
+
+    <p class="customer__alt">Already have an account? <a href="{{ routes.account_login_url }}">Sign in</a></p>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}
